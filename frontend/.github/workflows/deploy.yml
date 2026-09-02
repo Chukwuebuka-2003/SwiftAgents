@@ -1,0 +1,33 @@
+name: Deploy Landing
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+    tags:
+      - 'v2*'
+
+jobs:
+  deploy-landing:
+    name: Deploy Landing
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy Production Landing
+        if: github.ref == 'refs/heads/main'
+        run: |
+          ./deploy.sh landing
+        working-directory: /home/ghrunner/swift-agents-prod
+
+      - name: Deploy Staging Environment
+        if: github.ref == 'refs/heads/staging'
+        run: |
+          ./deploy.sh staging
+        working-directory: /home/ghrunner/swift-agents-prod
+
+      - name: Deploy Tagged Release
+        if: github.ref_type == 'tag'
+        run: |
+          ./deploy.sh landing ${{ github.ref_name }}
+        working-directory: /home/ghrunner/swift-agents-prod

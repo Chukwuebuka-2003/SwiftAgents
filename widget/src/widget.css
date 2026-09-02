@@ -1,0 +1,351 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Stolzl";
+  src: url("./assets/fonts/stolzl/Stolzl-Book.ttf") format("truetype");
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/dm-mono/DMMono-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/dm-mono/DMMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("./assets/fonts/dm-mono/DMMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Stolzl", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Scope Tailwind's preflight reset to only the widget root */
+@layer base {
+  :where(#swift-agent-widget-inner) {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family:
+      "Stolzl", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+  }
+
+  :where(
+    #swift-agent-widget-inner,
+    #swift-agent-widget-inner *,
+    #swift-agent-widget-inner *::before,
+    #swift-agent-widget-inner *::after
+  ) {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(
+    #swift-agent-widget-inner img,
+    #swift-agent-widget-inner svg,
+    #swift-agent-widget-inner video
+  ) {
+    display: block;
+    max-width: 100%;
+  }
+
+  :where(
+    #swift-agent-widget-inner button,
+    #swift-agent-widget-inner input,
+    #swift-agent-widget-inner textarea
+  ) {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* ── Widget animations ────────────────────────────────────── */
+
+@keyframes widget-bubble-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes widget-bubble-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.9);
+  }
+}
+
+.widget-animate-bubble {
+  animation: widget-bubble-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.widget-bubble-exit {
+  animation: widget-bubble-out 0.25s ease-in forwards;
+}
+
+@keyframes widget-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes widget-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes widget-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes widget-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes widget-minimized-chat-in {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Smooth, low-amplitude wave for the agent "typing" dots — each dot is
+   delayed inline so they rise in sequence. */
+@keyframes widget-typing-dot {
+  0%, 70%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  35% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.widget-typing-dot {
+  animation: widget-typing-dot 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.widget-animate-fade-in {
+  animation: widget-fade-in 0.4s ease-out forwards;
+}
+
+.widget-animate-slide-up {
+  animation: widget-slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.widget-animate-scale-in {
+  animation: widget-scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  opacity: 0;
+}
+
+.widget-animate-float-in {
+  animation: widget-float-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  opacity: 0;
+}
+
+.widget-animate-control-1 {
+  animation: widget-float-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  opacity: 0;
+}
+.widget-animate-control-2 {
+  animation: widget-float-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  opacity: 0;
+}
+.widget-animate-control-3 {
+  animation: widget-float-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+  opacity: 0;
+}
+.widget-animate-control-4 {
+  animation: widget-float-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  opacity: 0;
+}
+
+.widget-container {
+  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.widget-minimized {
+  transform: scale(0) translate(50vw, 50vh);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.widget-animate-minimized-chat-in {
+  animation: widget-minimized-chat-in 0.35s cubic-bezier(0.32, 0.72, 0, 1)
+    forwards;
+}
+
+@keyframes widget-stage-shimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+.widget-stage-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.35) 40%,
+    rgba(0, 0, 0, 0.95) 50%,
+    rgba(0, 0, 0, 0.35) 60%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: widget-stage-shimmer 1.8s linear infinite;
+}
+
+@keyframes widget-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.widget-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.06) 25%,
+    rgba(0, 0, 0, 0.12) 37%,
+    rgba(0, 0, 0, 0.06) 63%
+  );
+  background-size: 400% 100%;
+  animation: widget-skeleton-shimmer 1.4s ease infinite;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.swift-chat-panel {
+  min-height: 0;
+}
+
+.swift-chat-messages {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639.98px) {
+  .swift-chat-panel {
+    height: var(--swift-widget-viewport-height, 100vh);
+    max-height: var(--swift-widget-viewport-height, 100vh);
+  }
+
+  @supports (height: 100dvh) {
+    .swift-chat-panel {
+      height: var(--swift-widget-viewport-height, 100dvh);
+      max-height: var(--swift-widget-viewport-height, 100dvh);
+    }
+  }
+}
+
+.font-mono {
+  font-family: "DM Mono", "Courier New", monospace;
+}
+
+.font-sans {
+  font-family: "Stolzl", ui-sans-serif, system-ui, sans-serif;
+}
+
+.border {
+  border-style: solid;
+  border-width: 1px;
+}
+
+.border-b {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+
+.border-gray-100 {
+  border-color: var(--color-gray-100);
+}
+
+.border-gray-200 {
+  border-color: var(--color-gray-200);
+}
+
+.border-red-600 {
+  border-color: var(--color-red-600);
+}
+
+.border-\[\#D9D9D9\] {
+  border-color: #d9d9d9;
+}

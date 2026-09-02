@@ -1,0 +1,26 @@
+export const siteConfig = {
+  name: "Swift Agents",
+  title: "Swift Agents - AI-Powered Customer Engagement",
+  description:
+    "Transform your customer experience with intelligent AI agents. Automate support, sales, and engagement with Swift Agents by Serendpt AI.",
+  keywords: [
+    "AI Agents",
+    "Customer Support",
+    "Automation",
+    "Chatbots",
+    "Serendpt AI",
+    "Swift Agents",
+    "Business Intelligence",
+    "Live Chat",
+    "Customer Engagement",
+    "AI Customer Service",
+    "Embeddable Widget",
+    "Voice AI",
+  ],
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://swiftagents.org",
+  demoBookingUrl: "https://calendly.com/serendptgroup/30min",
+  locale: "en_US",
+  creator: "Serendpt AI",
+  authors: [{ name: "Serendpt AI", url: "https://swiftagents.org" }],
+  googleSiteVerificationId: process.env.GOOGLE_SITE_VERIFICATION_ID || "",
+};

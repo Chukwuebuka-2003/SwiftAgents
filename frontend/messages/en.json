@@ -1,0 +1,38 @@
+{
+  "home": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "subtitle": "Transform your customer experience with intelligent AI agents. Automate support, sales, and engagement with Swift Agents by Serendpt AI.",
+    "getStartedButton": "Get Started"
+  },
+  "login": {
+    "welcomeBack": "Welcome back",
+    "logInToYourAccount": "Log in to your account",
+    "googleLogin": "Sign in with",
+    "serendptLogin": "Sign in with",
+    "or": "OR",
+    "companyEmailPlaceholder": "Company email",
+    "signIn": "Sign in",
+    "invalidEmail": "Please enter a valid email address",
+    "signingIn": "Signing in...",
+    "incorrectOtp": "Incorrect OTP",
+    "otpExpired": "Code expired. Please request a new one.",
+    "otpSendFailed": "Failed to send code. Please try again.",
+    "enterEmail": "Enter your email to receive a code",
+    "sendCode": "Send code",
+    "backToEmail": "Change email",
+    "checkSpam": "We've emailed you a code. Can't find it? Check your spam or junk folder.",
+    "resendCode": "Resend code",
+    "codeResent": "A new code has been sent."
+  },
+  "dashboard": {
+    "welcomeMessage": "Welcome to your Dashboard"
+  },
+  "consent": {
+    "ariaLabel": "Cookie consent",
+    "message": "We use cookies to understand how visitors use the site and to improve the product.",
+    "privacyPolicy": "Privacy policy",
+    "accept": "Accept",
+    "decline": "Decline"
+  }
+}
