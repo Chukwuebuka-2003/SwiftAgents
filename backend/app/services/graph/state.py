@@ -23,6 +23,9 @@ class AgentState(TypedDict):
     # Multi-language support
     user_language: str  # ISO 639-1 code (e.g., 'en', 'fr', 'es')
     kb_language: str    # language for KB search (may differ from user_language)
+    
+    # Sibyl integration
+    sibyl_memories: dict
     language_instruction: str  # injected into system prompt
     
     # Handoff context
