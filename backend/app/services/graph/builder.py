@@ -12,6 +12,7 @@ from app.services.graph.tools import (
     get_api_documentation, query_company_api,
     read_website_page
 )
+from app.services.graph.tools_crypto import get_wallet_balance, get_transaction_status
 
 
 def route_from_orchestrator(state: AgentState):
@@ -178,7 +179,7 @@ def build_graph():
     
     # Tool nodes tailored for each agent (solves routing back ambiguity)
     builder.add_node("knowledge_tools", ToolNode([search_knowledge_base, scrape_documentation_link]))
-    builder.add_node("api_tools", ToolNode([get_api_documentation, query_company_api]))
+    builder.add_node("api_tools", ToolNode([get_api_documentation, query_company_api, get_wallet_balance, get_transaction_status]))
     builder.add_node("scraper_tools", ToolNode([read_website_page]))
     
     # Routing from Orchestrator
