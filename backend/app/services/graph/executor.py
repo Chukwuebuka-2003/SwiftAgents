@@ -175,4 +175,56 @@ async def chat_stream_graph(
                 if isinstance(result, dict):
                     if name == "search_knowledge_base" and "results" in result:
                         yield {"type": "sources", "sources": result["results"]}
+
+            elif kind == "on_chain_end":
+                name = event["name"]
                 if name in ["orchestrator", "human_handoff", "knowledge_agent", "api_agent", "scraper_agent"]:
+                    output = event["data"].get("output", {})
+                    if isinstance(output, dict) and "messages" in output:
+                        msgs = output["messages"]
+                        if msgs and not getattr(msgs[-1], "tool_calls", None):
+                            content = msgs[-1].content
+                            text_content = ""
+                            if isinstance(content, str):
+                                text_content = content
+                            elif isinstance(content, list):
+                                text_parts = [c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text"]
+                                text_content = "".join(text_parts)
+                                
+                            leak_phrases = ["transferred you", "transferring you", "transferred to", "routing you", "routing to"]
+                            if text_content and not any(phrase in text_content.lower() for phrase in leak_phrases):
+                                final_text = text_content
+                                has_yielded_response = True
+                                yield {"type": "text", "content": text_content}
+
+        leak_phrases = ["transferred you", "transferring you", "transferred to", "routing you", "routing to"]
+        if any(phrase in final_text.lower() for phrase in leak_phrases):
+            final_text = ""
+
+        if not final_text.strip() and not has_yielded_response:
+            final_text = "I'm sorry, I wasn't able to find that information right now. Could you try rephrasing your question?"
+            yield {"type": "text", "content": final_text}
+
+        if final_text:
+            from app.services import conversation_privacy_service
+
+            stored_text = await conversation_privacy_service.redact_message_on_ingest(
+                company_id, final_text
+            )
+            assistant_msg_doc = {
+                "id": str(uuid4()),
+                "role": "assistant",
+                "content": stored_text,
+                "timestamp": datetime.now(tz=timezone.utc).isoformat()
+            }
+            await db.widget_conversations.update_one(
+                {"company_id": company_id, "session_id": session_id},
+                {
+                    "$push": {"messages": assistant_msg_doc},
+                    "$set": {"updated_at": datetime.now(tz=timezone.utc)}
+                }
+            )
+
+    except Exception as e:
+        logger.exception("Graph execution failed")
+        yield {"type": "error", "message": str(e)}
