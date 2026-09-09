@@ -67,8 +67,12 @@ When a user interacts with the widget via text or voice:
 3. **Dynamic Routing**: If the request requires specific domain knowledge or external data, the Orchestrator instantly routes the state execution to the appropriate worker agent (Knowledge, API/Crypto, Navigation, or Scraper).
 4. **Execution and Streaming**: The selected worker agent evaluates the state, invokes the necessary tools securely within its sandboxed environment, and streams the synthesized response back to the user in real-time.
 
-## Repository Structure
+## Original Production Repositories (The SwiftAgents Stack)
 
-- `/backend`: The core python orchestration engine, graph builder, FastAPI endpoints, and tool bindings.
-- `/frontend`: The web interface for companies to onboard, train their agents, and view analytics.
-- `/widget`: An embeddable React widget that allows any dApp to drop the SwiftAgents support layer directly into their existing UI.
+This hackathon repository (`SwiftAgents`) is a unified snapshot of our production architecture.
+
+The live, enterprise-grade platform is actively developed across these three primary repositories:
+
+- **Backend (`/backend`)** → [SerendptAI/SwiftAgent-be](https://github.com/SerendptAI/SwiftAgent-be): The core Python orchestration engine, LangGraph builder, FastAPI endpoints, Base crypto tools, and Sibyl memory bindings.
+- **Frontend (`/frontend`)** → [SerendptAI/SwiftAgent](https://github.com/SerendptAI/SwiftAgent): The Next.js web interface for companies to onboard, train their agents, configure tools, and view conversation analytics.
+- **Widget (`/widget`)** → [SerendptAI/SwiftAgent-widget](https://github.com/SerendptAI/SwiftAgent-widget): An embeddable React widget that allows any dApp or Web3 company to drop the SwiftAgents support layer directly into their existing UI with a single line of code.
