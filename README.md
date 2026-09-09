@@ -24,7 +24,13 @@ Most AI support bots suffer from amnesia. They forget who the user is the moment
 ### 2. On-Chain Intelligence (Base Network Integration)
 A Web3 customer support agent is useless if it can't read the blockchain. We wired our `API_Agent` with specialized crypto tools to read and diagnose directly from the **Base network**.
 
-*Why it matters for support:* Users can ask natural language questions like *"Why did my USDC transfer fail?"* or *"What is my balance on Base?"* The orchestrator understands the intent, routes it to the API agent, pulls the user's saved wallet address from Sibyl Memory, executes the blockchain read via the Base network, and returns a human-readable diagnosis. No more sending users to block explorers.
+*Why it matters for support:* Users can ask powerful, natural language questions directly to the chat widget, such as:
+
+> **"Why did my USDC transfer fail on Base?"**
+> **"What is my current wallet balance?"**
+> **"Did my last transaction clear on the blockchain?"**
+
+The orchestrator understands the intent, routes it to the API agent, pulls the user's saved wallet address from Sibyl Memory, executes the blockchain read via the Base network, and returns a human-readable diagnosis. **No more sending users to block explorers.**
 
 ## How The Architecture Works
 
@@ -34,9 +40,10 @@ When a user interacts with the widget via text or voice:
 1. **Ingestion and State Creation**: The payload is received via our FastAPI streaming endpoints (Server-Sent Events for text, WebSockets for voice) and a secure state object is initialized for the session.
 2. **The Orchestrator Node**: The request is passed to our central routing LLM. This node evaluates the user's intent against the company's specific persona, language requirements, and brand guidelines.
 3. **Dynamic Routing**: If the request requires specific domain knowledge or external data, the Orchestrator instantly routes the state execution to a specialized worker agent:
-   * **Knowledge Agent**: Uses a secure RAG pipeline (powered by Qdrant) to semantically search the company's uploaded documentation.
-   * **API / Crypto Agent**: Executes restricted Base Network tools to diagnose transactions and read on-chain data securely.
-   * **Navigation Agent**: Uses our proprietary Stroll feature (an automated BFS crawler) to visually guide the user through the dApp's dashboard.
+   * **Knowledge Agent**: Uses a secure RAG pipeline (powered by Qdrant) to semantically search the company's uploaded documentation. Great for questions like: *"What are your pricing tiers?"*
+   * **API / Crypto Agent**: Executes restricted Base Network tools to diagnose transactions and read on-chain data securely. Great for questions like: *"Why is my transaction pending?"*
+   * **Navigation Agent**: Uses our proprietary Stroll feature (an automated BFS crawler powered by Playwright and Vision AI) to visually guide the user through the dApp's dashboard. Great for questions like: *"How do I find the staking page?"*
+   * **Human Escalation**: If the user is frustrated, asks for a human, or faces an issue the AI cannot solve, the Orchestrator executes a secure hand-off tool to create a human support ticket and seamlessly transition the conversation to a real agent. Great for requests like: *"I want to talk to a human."*
 4. **Execution and Streaming**: The selected worker agent evaluates the state, invokes the necessary tools securely within its sandboxed environment, and streams the synthesized response back to the user in real-time.
 
 ## Repository Structure
