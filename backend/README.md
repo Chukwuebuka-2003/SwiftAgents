@@ -13,7 +13,6 @@ Voice-first AI support platform backend for crypto applications. Built with Fast
 ├──────────┴──────────┴──────────┴──────────┴─────────────┤
 │                     Service Layer                        │
 │  ┌────────────┐ ┌────────────┐ ┌──────────────────────┐ │
-│  │ AI Agents  │ │ Blockchain │ │ Stroll (Playwright)  │ │
 │  │ Claude     │ │ EVM/BTC    │ │ BFS Crawler + Vision │ │
 │  │ Gemini     │ │ Diagnosis  │ │ APScheduler          │ │
 │  └────────────┘ └────────────┘ └──────────────────────┘ │
@@ -29,7 +28,6 @@ Voice-first AI support platform backend for crypto applications. Built with Fast
 - **Voice Calls** — Real-time WebSocket call sessions with Fish Audio STT/TTS
 - **Knowledge Base** — RAG pipeline with Gemini embeddings and Qdrant vector search
 - **Blockchain Diagnosis** — On-chain transaction analysis across EVM chains and Bitcoin
-- **Dashboard Stroll** — Automated BFS crawling of customer dashboards with Playwright + Claude vision
 - **File Uploads** — PDF/DOCX/TXT document ingestion via Cloudinary
 
 ## Quick Start
@@ -48,7 +46,6 @@ Voice-first AI support platform backend for crypto applications. Built with Fast
 # 1. Clone and install dependencies
 uv sync
 
-# 2. Install Playwright browsers (for stroll feature)
 uv run playwright install chromium
 
 # 3. Configure environment
@@ -100,8 +97,6 @@ uv run mypy app/
 │   │   ├── dashboard.py       # Dashboard stats + visitors
 │   │   ├── diagnosis.py       # Transaction diagnosis
 │   │   ├── billing.py         # Subscription management
-│   │   ├── stroll.py          # Stroll management (auth)
-│   │   └── stroll_public.py   # Widget stroll reports (public)
 │   ├── services/
 │   │   ├── anthropic_agent_service.py  # Claude agent with tools
 │   │   ├── gemini_agent_service.py     # Gemini agent with tools
@@ -112,9 +107,6 @@ uv run mypy app/
 │   │   ├── cloudinary_service.py       # File uploads
 │   │   ├── fish_audio_service.py       # STT/TTS
 │   │   ├── text_extraction_service.py  # PDF/DOCX parsing
-│   │   ├── stroll_service.py           # BFS dashboard crawler
-│   │   ├── stroll_scheduler.py         # APScheduler cron jobs
-│   │   ├── stroll_index_service.py     # Navigation reports
 │   │   └── blockchain/                 # EVM, Bitcoin, prices
 │   └── models/                         # Pydantic request/response models
 └── tests/                              # Test suite
@@ -149,9 +141,6 @@ All endpoints are prefixed with `/api/v1`.
 | `POST /diagnosis/` | Bearer | Diagnose transaction |
 | `GET /billing/{id}` | Bearer | Billing details |
 | `POST /billing/{id}/subscribe` | Bearer | Subscribe to plan |
-| `POST /stroll/{id}/run` | Bearer | Trigger dashboard crawl |
-| `GET /stroll/{id}/versions` | Bearer | List stroll versions |
-| `POST /public/stroll/{id}/report` | Public | Submit widget stroll report |
 
 ## Configuration
 

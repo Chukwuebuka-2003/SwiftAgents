@@ -17,8 +17,6 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
 from app.core.database import create_indexes
-from app.services.stroll_service import init_browser, close_browser
-from app.services.stroll_scheduler import init_scheduler, close_scheduler
 from app.services import wrap_scheduler
 from app.services import ticket_scheduler
 from app.core.langfuse import init_langfuse, shutdown_langfuse
@@ -42,8 +40,6 @@ def register_routers(app: FastAPI):
         voice,
         billing,
         chat,
-        stroll,
-        stroll_public,
         email,
         mobile,
         sdk,
@@ -78,8 +74,6 @@ def register_routers(app: FastAPI):
 
     app.include_router(voice.router, prefix="/api/v1/voice")
     app.include_router(chat.router, prefix="/api/v1/chat")
-    app.include_router(stroll.router, prefix="/api/v1/stroll")
-    app.include_router(stroll_public.router, prefix="/api/v1/public/stroll")
     app.include_router(email.router, prefix="/api/v1/email")
     app.include_router(mobile.router, prefix="/api/v1/mobile")
     app.include_router(sdk.router, prefix="/api/v1/sdk", tags=["SDK"])
@@ -133,7 +127,6 @@ async def lifespan(app: FastAPI):
             await init_browser()
         except Exception:
             logging.getLogger(__name__).warning(
-                "Playwright browser init failed — stroll feature unavailable"
             )
 
         try:
@@ -250,9 +243,7 @@ class WidgetCorsBypassMiddleware:
         "/api/v1/sdk",
         "/api/v1/voice",
         "/api/v1/chat",
-        "/api/v1/public/stroll",
         "/api/v1/public/forms",
-        # NOTE: /api/v1/stroll is intentionally excluded — all routes are JWT-protected
         # admin endpoints. Widget origins should not receive CORS access to them.
         "/api/v1/email/inbound",
         "/api/v1/email/resolve",
