@@ -1,10 +1,10 @@
 # SwiftAgents
 
-**The definitive AI Customer Support Layer for Web3 and Crypto Applications.**
+**The definitive AI Customer Support Layer for SaaS, Web3, Startups, and Enterprise.**
 
-SwiftAgents is a comprehensive, voice-first B2B SaaS support platform designed specifically for crypto companies. Web3 applications suffer from a massive disconnect between traditional customer support (like Intercom or Zendesk) and the actual realities of blockchain interactions (wallets, smart contracts, and on-chain diagnosis).
+SwiftAgents is a comprehensive, voice-first B2B SaaS support platform designed to scale with any business—from early-stage startups and small businesses to full-scale enterprise operations and Web3 companies. Web2 and Web3 applications alike suffer from a massive disconnect between traditional customer support (like Intercom or Zendesk) and the actual realities of complex user workflows (dashboards, smart contracts, and real-time diagnosis).
 
-SwiftAgents solves this by dropping a fully autonomous, intelligent support agent directly into any dApp. It can talk to your users (via text or voice), understand your dashboard visually, diagnose failed transactions on-chain, and remember user preferences across sessions.
+SwiftAgents solves this by dropping a fully autonomous, intelligent support agent directly into any web application or dApp. It can talk to your users (via text or voice), understand your dashboard visually, diagnose failed transactions on-chain, and remember user preferences across sessions.
 
 This repository contains the core fractions of our architecture, specifically tailored for our hackathon submission: the backend orchestration system, the frontend interface, and an embeddable widget.
 
