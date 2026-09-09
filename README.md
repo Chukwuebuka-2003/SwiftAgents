@@ -2,7 +2,7 @@
 
 **The definitive AI Customer Support Layer for SaaS, Web3, Startups, and Enterprise.**
 
-SwiftAgents is a comprehensive, voice-first B2B SaaS support platform designed to scale with any business—from early-stage startups and small businesses to full-scale enterprise operations and Web3 companies. Web2 and Web3 applications alike suffer from a massive disconnect between traditional customer support (like Intercom or Zendesk) and the actual realities of complex user workflows (dashboards, smart contracts, and real-time diagnosis).
+SwiftAgents is a comprehensive, voice-first B2B SaaS support platform designed to scale with any business, from early-stage startups and small businesses to full-scale enterprise operations and Web3 companies. Web2 and Web3 applications alike suffer from a massive disconnect between traditional customer support (like Intercom or Zendesk) and the actual realities of complex user workflows (dashboards, smart contracts, and real-time diagnosis).
 
 SwiftAgents solves this by dropping a fully autonomous, intelligent support agent directly into any web application or dApp. It can talk to your users (via text or voice), understand your dashboard visually, diagnose failed transactions on-chain, and remember user preferences across sessions.
 
@@ -13,7 +13,7 @@ This repository contains the core fractions of our architecture, specifically ta
 While SwiftAgents is a full-scale support platform, for this hackathon we focused on integrating two major capabilities that take our agent's context and intelligence to the next level:
 
 ### 1. Persistent 5-Tier Memory (Powered by Sibyl)
-Most AI support bots suffer from amnesia—they forget who the user is the moment they refresh the page. We integrated `sibyl-memory-client` directly into the agent's cognitive orchestration loop. Instead of just passing a context window of previous messages, our agent accesses a multi-tier memory system:
+Most AI support bots suffer from amnesia. They forget who the user is the moment they refresh the page. We integrated `sibyl-memory-client` directly into the agent's cognitive orchestration loop. Instead of just passing a context window of previous messages, our agent accesses a multi-tier memory system:
 - **HOT Memory**: Real-time working state for the current session.
 - **WARM Memory**: Long-term entities and user preferences (e.g., "The user's favorite token is DEGEN", "They prefer the Base network").
 - **COLD Memory**: Permanent event logging for audit trails.
@@ -28,13 +28,16 @@ A Web3 customer support agent is useless if it can't read the blockchain. We wir
 
 ## How The Architecture Works
 
-Under the hood, we use a dynamic routing graph (built on LangGraph). When a user sends a message or speaks into the microphone:
-1. The **Orchestrator** analyzes the prompt against the company's specific persona.
-2. If the request requires specific domain knowledge, the Orchestrator instantly routes the execution to a specialized worker agent:
-   - **Knowledge Agent**: Uses a RAG pipeline (Qdrant + Gemini) to search the company's uploaded PDFs and documentation.
-   - **API / Crypto Agent**: Executes Base Network tools to diagnose transactions and read on-chain data.
-   - **Navigation Agent**: Uses our "Stroll" feature (Playwright + BFS crawling) to visually guide the user through the dApp's dashboard.
-3. The worker agent pulls data, executes the tools, and streams the response back to the user via the frontend widget.
+At a high level, SwiftAgents operates on a modular, event-driven graph architecture. We utilize LangGraph to manage the state flow between our core decision engine and our specialized worker nodes. This ensures that every interaction is secure, highly scalable, and structurally isolated.
+
+When a user interacts with the widget via text or voice:
+1. **Ingestion and State Creation**: The payload is received via our FastAPI streaming endpoints (Server-Sent Events for text, WebSockets for voice) and a secure state object is initialized for the session.
+2. **The Orchestrator Node**: The request is passed to our central routing LLM. This node evaluates the user's intent against the company's specific persona, language requirements, and brand guidelines.
+3. **Dynamic Routing**: If the request requires specific domain knowledge or external data, the Orchestrator instantly routes the state execution to a specialized worker agent:
+   * **Knowledge Agent**: Uses a secure RAG pipeline (powered by Qdrant) to semantically search the company's uploaded documentation.
+   * **API / Crypto Agent**: Executes restricted Base Network tools to diagnose transactions and read on-chain data securely.
+   * **Navigation Agent**: Uses our proprietary Stroll feature (an automated BFS crawler) to visually guide the user through the dApp's dashboard.
+4. **Execution and Streaming**: The selected worker agent evaluates the state, invokes the necessary tools securely within its sandboxed environment, and streams the synthesized response back to the user in real-time.
 
 ## Repository Structure
 
