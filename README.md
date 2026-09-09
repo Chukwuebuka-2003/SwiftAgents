@@ -48,9 +48,9 @@ When users ask about documentation or live website info, the Knowledge/Scraper a
 > - **"Check the pricing page on the official website to see if you offer an enterprise plan."**
 
 ### Stroll Navigation Tools (UI Guidance)
-When users are lost in the UI, the Navigation Agent crawls the frontend to assist them.
+When users are lost in the UI, the Navigation Agent uses our dashboard crawler to assist them.
 > - **"How do I navigate to the billing page from here?"**
-> - **"Where is the 'Stake Now' button located on my screen?"**
+> - **"Can you guide me to the 'Stake Now' button on the dashboard?"**
 
 ### Human Escalation Tools (Support Tickets)
 When a user is frustrated or hits a boundary, the Orchestrator hands off to a human.
