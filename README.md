@@ -24,13 +24,38 @@ Most AI support bots suffer from amnesia. They forget who the user is the moment
 ### 2. On-Chain Intelligence (Base Network Integration)
 A Web3 customer support agent is useless if it can't read the blockchain. We wired our `API_Agent` with specialized crypto tools to read and diagnose directly from the **Base network**.
 
-*Why it matters for support:* Users can ask powerful, natural language questions directly to the chat widget, such as:
+*Why it matters for support:* Instead of sending confused users to a block explorer to stare at hex codes, the agent pulls the user's saved wallet address from Sibyl Memory, executes the blockchain read via the Base network, and returns a human-readable diagnosis right in the chat widget.
 
-> **"Why did my USDC transfer fail on Base?"**
-> **"What is my current wallet balance?"**
-> **"Did my last transaction clear on the blockchain?"**
+## What Can You Ask SwiftAgents?
 
-The orchestrator understands the intent, routes it to the API agent, pulls the user's saved wallet address from Sibyl Memory, executes the blockchain read via the Base network, and returns a human-readable diagnosis. **No more sending users to block explorers.**
+Because SwiftAgents is built on a multi-agent orchestration architecture, it dynamically routes questions to specialized tools. Here are examples of questions that trigger our bundled tool suites:
+
+### Base Crypto Tools (On-Chain Data)
+When users need real-time Web3 context, the API Agent executes our Base Network tools.
+> - **"What is the current price of DEGEN on the Base network?"**
+> - **"Can you check my current USDC and ETH balance?"**
+> - **"Why did my last transaction (0x123...) fail?"**
+
+### Sibyl Memory Tools (Context and Persistence)
+When users state preferences or ask about past interactions, the agent writes/reads from Sibyl.
+> - **"Remember that I prefer to pay gas fees in ETH."**
+> - **"What did I say my favorite token was again?"**
+> - **"Search my past support tickets to see if I've had this staking issue before."**
+
+### Knowledge and Scraper Tools (RAG and Web Data)
+When users ask about documentation or live website info, the Knowledge/Scraper agents take over.
+> - **"According to your docs, what are the fees for swapping tokens?"**
+> - **"Check the pricing page on the official website to see if you offer an enterprise plan."**
+
+### Stroll Navigation Tools (UI Guidance)
+When users are lost in the UI, the Navigation Agent crawls the frontend to assist them.
+> - **"How do I navigate to the billing page from here?"**
+> - **"Where is the 'Stake Now' button located on my screen?"**
+
+### Human Escalation Tools (Support Tickets)
+When a user is frustrated or hits a boundary, the Orchestrator hands off to a human.
+> - **"This is too complicated, I need to speak to a real human agent."**
+> - **"Please open a support ticket for my failed transaction."**
 
 ## How The Architecture Works
 
@@ -39,11 +64,7 @@ At a high level, SwiftAgents operates on a modular, event-driven graph architect
 When a user interacts with the widget via text or voice:
 1. **Ingestion and State Creation**: The payload is received via our FastAPI streaming endpoints (Server-Sent Events for text, WebSockets for voice) and a secure state object is initialized for the session.
 2. **The Orchestrator Node**: The request is passed to our central routing LLM. This node evaluates the user's intent against the company's specific persona, language requirements, and brand guidelines.
-3. **Dynamic Routing**: If the request requires specific domain knowledge or external data, the Orchestrator instantly routes the state execution to a specialized worker agent:
-   * **Knowledge Agent**: Uses a secure RAG pipeline (powered by Qdrant) to semantically search the company's uploaded documentation. Great for questions like: *"What are your pricing tiers?"*
-   * **API / Crypto Agent**: Executes restricted Base Network tools to diagnose transactions and read on-chain data securely. Great for questions like: *"Why is my transaction pending?"*
-   * **Navigation Agent**: Uses our proprietary Stroll feature (an automated BFS crawler powered by Playwright and Vision AI) to visually guide the user through the dApp's dashboard. Great for questions like: *"How do I find the staking page?"*
-   * **Human Escalation**: If the user is frustrated, asks for a human, or faces an issue the AI cannot solve, the Orchestrator executes a secure hand-off tool to create a human support ticket and seamlessly transition the conversation to a real agent. Great for requests like: *"I want to talk to a human."*
+3. **Dynamic Routing**: If the request requires specific domain knowledge or external data, the Orchestrator instantly routes the state execution to the appropriate worker agent (Knowledge, API/Crypto, Navigation, or Scraper).
 4. **Execution and Streaming**: The selected worker agent evaluates the state, invokes the necessary tools securely within its sandboxed environment, and streams the synthesized response back to the user in real-time.
 
 ## Repository Structure
