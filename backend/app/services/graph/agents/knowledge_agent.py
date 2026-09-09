@@ -1,20 +1,22 @@
 from app.services.graph.state import AgentState
 from app.services.graph.llm_factory import get_llm
 from app.services.graph.tools import search_knowledge_base, scrape_documentation_link
+from app.services.graph.tools_memory import MEMORY_TOOLS
 from app.services.graph.prompt_utils import build_company_persona_prompt
 from langchain_core.messages import SystemMessage
 from app.core.langfuse import observe
 from app.services.graph.orchestrator import KNOWLEDGE_HANDOFF_TOOLS
 
-KNOWLEDGE_PROMPT = """You are the Knowledge Base Expert.
-Always use `search_knowledge_base` to find answers. Never guess or hallucinate.
+KNOWLEDGE_PROMPT = """You are the Knowledge Base & Memory Expert.
+Always use `search_knowledge_base` to find answers in documentation.
+Use memory tools to remember and recall user preferences or past events.
 If search returns no results, call transfer_to_scraper to check the website.
 No text before tool calls."""
 
 @observe(name="knowledge_agent_node")
 async def knowledge_agent_node(state: AgentState, config):
     llm = get_llm(state["agent_provider"], streaming=True, force_anthropic_native=True)
-    llm_with_tools = llm.bind_tools([search_knowledge_base, scrape_documentation_link] + KNOWLEDGE_HANDOFF_TOOLS)
+    llm_with_tools = llm.bind_tools([search_knowledge_base, scrape_documentation_link] + KNOWLEDGE_HANDOFF_TOOLS + MEMORY_TOOLS)
     
     from app.services.prompt_service import render_prompt_for_company
     rendered = await render_prompt_for_company("knowledge_agent", state.get("company_data", {}), state.get("company_id"))
