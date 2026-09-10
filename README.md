@@ -76,3 +76,58 @@ The live, enterprise-grade platform is actively developed across these three pri
 - **Backend (`/backend`)** → [SerendptAI/SwiftAgent-be](https://github.com/SerendptAI/SwiftAgent-be): The core Python orchestration engine, LangGraph builder, FastAPI endpoints, Base crypto tools, and Sibyl memory bindings.
 - **Frontend (`/frontend`)** → [SerendptAI/SwiftAgent](https://github.com/SerendptAI/SwiftAgent): The Next.js web interface for companies to onboard, train their agents, configure tools, and view conversation analytics.
 - **Widget (`/widget`)** → [SerendptAI/SwiftAgent-widget](https://github.com/SerendptAI/SwiftAgent-widget): An embeddable React widget that allows any dApp or Web3 company to drop the SwiftAgents support layer directly into their existing UI with a single line of code.
+
+---
+
+## Setup and Run Instructions
+
+The architecture is divided into three separate packages. You will need to configure `.env` files for each component using the provided `.env.example` templates.
+
+### 1. Backend (FastAPI / LangGraph / Python)
+The backend uses [uv](https://github.com/astral-sh/uv) for fast dependency management.
+
+```bash
+cd backend
+cp .env.example .env
+# Edit .env with your LLM API keys, MongoDB URI, and Sibyl/Base configs
+
+# Install dependencies and start the server
+uv sync
+uv run uvicorn main:app --reload --port 8000
+```
+*The backend will be available at `http://localhost:8000`*
+
+### 2. Frontend (Next.js / React)
+The dashboard used by companies to configure their agents.
+
+```bash
+cd frontend
+cp .env.example .env.local
+# Set NEXT_PUBLIC_API_URL=http://localhost:8000
+
+npm install
+npm run dev
+```
+*The dashboard will be available at `http://localhost:3000`*
+
+### 3. Widget (Vite / React)
+The embeddable chat interface.
+
+```bash
+cd widget
+cp .env.example .env
+# Set VITE_API_URL=http://localhost:8000
+
+npm install
+npm run dev
+```
+*The widget dev environment will be available at `http://localhost:5173`*
+
+---
+
+## Team
+
+- **Jimoh Abdulsomad Abiola** — Developer
+- **Otonte Briggs** — Designer
+- **Allwell Onen** — Product Manager
+
