@@ -20,13 +20,11 @@ import {
   useIntegrations,
   useUpdateIntegration,
 } from "@/hooks/use-integrations";
-
 import { Link } from "@/i18n/navigation";
 import type {
   IntegrationCreatePayload,
   IntegrationUpdatePayload,
 } from "@/services/integrations";
-
 import { useUpgradeModalStore } from "@/store/upgrade-modal-store";
 
 import {
@@ -333,7 +331,6 @@ function ChatbotSettingsSidebar({
   onSaved?: (opts?: { indexing?: boolean }) => void;
   onError?: (message: string) => void;
 }) {
-
   const { data: company } = useCompanyQuery(companyId || null);
   const { updateCompany } = useCompanyMutations();
   const { data: integrations } = useIntegrations(companyId || null);
@@ -353,7 +350,17 @@ function ChatbotSettingsSidebar({
     () => emptyApiIntegration(),
   );
 
-
+  // Sandbox account Agent 047 signs into while strolling the customer dashboard.
+  // Held as local state only: the company/integration schemas have no fields for
+  // these yet, so they are not included in the save payload.
+  const [loginUrl, setLoginUrl] = useState("");
+  const [dashboardUrl, setDashboardUrl] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [sandboxMode, setSandboxMode] = useState(true);
+  const [schedule, setSchedule] = useState("0 */12 * * *");
+  const [maxPages, setMaxPages] = useState(50);
+  const [preAuthUrl, setPreAuthUrl] = useState("");
 
   useEffect(() => {
     if (!company) return;
@@ -489,7 +496,6 @@ function ChatbotSettingsSidebar({
 
     try {
       await Promise.all([
-
         updateCompany.mutateAsync({
           companyId,
           section: "info",
@@ -515,7 +521,6 @@ function ChatbotSettingsSidebar({
   };
 
   const isSaving =
-    updateConfig.isPending ||
     updateCompany.isPending ||
     createIntegration.isPending ||
     updateIntegration.isPending;
